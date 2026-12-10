@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "project": {
+    "root": "/srv/work/msi/justin-sun-prize/verify-000428/checkout",
+    "repository": "https://github.com/lluiseriksson/jsp-000428-lean",
+    "commit": "cdd5a53d9afa5e087cb0744a854b08f60f2dc90c",
+    "toolchain": "leanprover/lean4:v4.34.1"
+  },
+  "problems": [
+    {
+      "id": "JSP-000428",
+      "source": "https://www.erdosproblems.com/534",
+      "requirements": [
+        {
+          "id": "erdos_534_full",
+          "description": "For every integer N >= 2, determine the maximum cardinality of a subset A of {1, ..., N} containing N whose elements are pairwise noncoprime (gcd(a, b) > 1), proving it is attained by the explicit Ahlswede and Khachatrian family ahlswedeKhachatrian N q for some prime divisor q of N (covering both even and odd N >= 2).",
+          "targets": [
+            "erdos_534",
+            "erdos_534_explicit"
+          ],
+          "coverage": "full",
+          "evidence": "Verified against Erdos (1973), p. 129, and Ahlswede and Khachatrian (1996), Acta Arithmetica 75(3), pp. 259-276. Definitions IsAdmissible, maxCard, primePrefix, and ahlswedeKhachatrian in JSP000428/Defs.lean match the original problem statement for all N >= 2; JSP000428.erdos_534 and the direct no-sSup formulation JSP000428.erdos_534_explicit establish both admissibility and maximality."
+        },
+        {
+          "id": "ahlswede_khachatrian_thm1",
+          "description": "Generalized Theorem 1 of Ahlswede and Khachatrian (1996): for every nonempty finite set Q of odd primes and integer n >= prod_{q in Q} q, the maximum cardinality of a pairwise noncoprime subset of {1, ..., n} whose elements are each divisible by at least one prime in Q equals the cardinality of akSet n Q q for some q in Q.",
+          "targets": [
+            "ak_thm1"
+          ],
+          "coverage": "full",
+          "evidence": "Matches Theorem 1 of Ahlswede and Khachatrian (1996), Acta Arithmetica 75(3), p. 261, proved in JSP000428/Main.lean."
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "erdos_534",
+      "problem": "JSP-000428",
+      "role": "theorem",
+      "module": "JSP000428.Main",
+      "source": "JSP000428/Main.lean",
+      "declaration": "JSP000428.erdos_534"
+    },
+    {
+      "id": "erdos_534_explicit",
+      "problem": "JSP-000428",
+      "role": "theorem",
+      "module": "JSP000428.Main",
+      "source": "JSP000428/Main.lean",
+      "declaration": "JSP000428.erdos_534_explicit"
+    },
+    {
+      "id": "ak_thm1",
+      "problem": "JSP-000428",
+      "role": "theorem",
+      "module": "JSP000428.Main",
+      "source": "JSP000428/Main.lean",
+      "declaration": "JSP000428.ahlswede_khachatrian_thm1"
+    }
+  ]
+}
